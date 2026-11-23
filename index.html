@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dastarkhwan Home Kitchen</title>
+  <meta name="description" content="Fresh, homestyle Pakistani khana, made with love in Lahore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #7B2D26;
+      --saffron: #E8A33D;
+      --cream: #FFF6E5;
+      --brown: #3B2A20;
+      --green: #4A6B3A;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 246, 229, 0.96);
+      border-bottom: 1px solid rgba(123, 45, 38, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--maroon);
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--maroon);
+    }
+
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: var(--white);
+      font: 600 0.95rem "Poppins", sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      background: #61231e;
+      transform: translateY(-2px);
+    }
+
+    .button-saffron {
+      background: var(--saffron);
+      color: var(--brown);
+    }
+
+    .hero {
+      min-height: 560px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 35%, rgba(232, 163, 61, 0.24) 0 130px, transparent 131px),
+        linear-gradient(135deg, #FFF6E5 0%, #FFF0D1 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+      padding-block: 72px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 680px;
+      margin: 10px 0 18px;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+    }
+
+    .tagline {
+      margin: 0 0 30px;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 500;
+    }
+
+    .hero-art {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+
+    .plate {
+      width: min(360px, 80vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 18px solid var(--white);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #DDAA50 0 30px, transparent 31px),
+        radial-gradient(circle at 50% 50%, #8E412C 0 70px, transparent 71px),
+        radial-gradient(circle at 50% 50%, #F5C66D 0 112px, var(--maroon) 113px 145px, #FFF 146px);
+      box-shadow: 0 24px 60px rgba(59, 42, 32, 0.18);
+      transform: rotate(-6deg);
+    }
+
+    .plate span {
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      border: 8px dotted var(--saffron);
+      border-radius: 50%;
+      color: var(--cream);
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      text-align: center;
+      transform: rotate(6deg);
+    }
+
+    section {
+      scroll-margin-top: 78px;
+    }
+
+    .section {
+      padding-block: 88px;
+    }
+
+    .section-heading {
+      max-width: 620px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    .section-heading p {
+      margin: 0;
+    }
+
+    .menu-category {
+      margin-top: 42px;
+    }
+
+    .menu-category:first-of-type {
+      margin-top: 0;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 18px;
+      font-size: 1.8rem;
+    }
+
+    .category-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: rgba(123, 45, 38, 0.18);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .menu-item {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid rgba(123, 45, 38, 0.12);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(59, 42, 32, 0.05);
+    }
+
+    .food-emoji {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      background: #FFF0D1;
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .menu-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .menu-item p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .price {
+      margin-top: 16px;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .about {
+      background: var(--maroon);
+      color: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .about-badge {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 246, 229, 0.45);
+      border-radius: 50%;
+      text-align: center;
+    }
+
+    .about-badge strong {
+      display: block;
+      color: var(--saffron);
+      font-family: "Playfair Display", serif;
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+
+    .about h2 {
+      color: var(--cream);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin: 8px 0 18px;
+    }
+
+    .about p {
+      max-width: 640px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 48px;
+    }
+
+    .contact-details {
+      padding: 28px;
+      border-radius: 18px;
+      background: #F3E4C7;
+    }
+
+    .contact-details p {
+      margin: 8px 0 18px;
+    }
+
+    .contact-details strong {
+      color: var(--maroon);
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid rgba(59, 42, 32, 0.24);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--brown);
+      font: 400 1rem "Poppins", sans-serif;
+      padding: 12px 14px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: 3px solid rgba(232, 163, 61, 0.35);
+      border-color: var(--saffron);
+    }
+
+    .error {
+      min-height: 24px;
+      margin: -10px 0 0;
+      color: #9C3027;
+      font-size: 0.9rem;
+    }
+
+    .success {
+      min-height: 24px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .footer {
+      background: #2F1E17;
+      color: var(--cream);
+      padding-block: 54px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .footer .brand {
+      color: var(--cream);
+    }
+
+    .footer h2, .footer h3 {
+      color: var(--saffron);
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .footer p {
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: var(--cream);
+    }
+
+    .copyright {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 246, 229, 0.12);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 820px) {
+      .nav {
+        min-height: 68px;
+      }
+
+      .nav-links a:not(.button) {
+        display: none;
+      }
+
+      .hero-grid, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 20px;
+      }
+
+      .hero-art {
+        min-height: 300px;
+      }
+
+      .plate {
+        width: 280px;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        gap: 28px;
+      }
+
+      .about-badge {
+        max-width: 220px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .brand {
+        max-width: 150px;
+        white-space: normal;
+        line-height: 1.15;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links .button {
+        min-height: 44px;
+        padding-inline: 14px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-grid {
+        padding-block: 48px;
+      }
+
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+
+      .hero-art {
+        min-height: 270px;
+      }
+
+      .plate {
+        width: 235px;
+        border-width: 12px;
+      }
+
+      .plate span {
+        width: 125px;
+        height: 125px;
+      }
+
+      .section {
+        padding-block: 64px;
+      }
+
+      .menu-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-item {
+        min-height: 135px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top">Dastarkhwan Home Kitchen</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="about.html">Our Story</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#contact">Order Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid container">
+        <div>
+          <p class="eyebrow">Fresh from our home</p>
+          <h1>Ghar ka khana, made with love.</h1>
+          <p class="tagline">Ghar ka Khana, Made with Love</p>
+          <a class="button button-saffron" href="#contact">Order Now</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="plate"><span>Homestyle<br>Dawat</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Today’s dawat</p>
+          <h2>From our kitchen to your table</h2>
+          <p>Comforting favourites cooked fresh with familiar spices and plenty of care.</p>
+        </div>
+
+        <div class="menu-category">
+          <h3 class="category-title">Mains</h3>
+          <div class="menu-grid">
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🍲</div>
+              <div><h3>Chicken Karahi</h3><p>Tomato, ginger and tender chicken.</p></div>
+              <div class="price">Rs 1,200</div>
+            </article>
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🥘</div>
+              <div><h3>Beef Nihari</h3><p>Slow-cooked beef in warm spices.</p></div>
+              <div class="price">Rs 1,200</div>
+            </article>
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🫘</div>
+              <div><h3>Daal Mash</h3><p>Homestyle lentils with garlic tadka.</p></div>
+              <div class="price">Rs 650</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <h3 class="category-title">Rice</h3>
+          <div class="menu-grid">
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🍛</div>
+              <div><h3>Chicken Biryani</h3><p>Fragrant rice with spiced chicken.</p></div>
+              <div class="price">Rs 650</div>
+            </article>
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🍚</div>
+              <div><h3>Beef Pulao</h3><p>Gently spiced rice and tender beef.</p></div>
+              <div class="price">Rs 1,200</div>
+            </article>
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🥣</div>
+              <div><h3>Chana Pulao</h3><p>Fluffy rice with chickpeas and cumin.</p></div>
+              <div class="price">Rs 650</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-category">
+          <h3 class="category-title">Desserts</h3>
+          <div class="menu-grid">
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🥛</div>
+              <div><h3>Kheer</h3><p>Chilled rice pudding with nuts.</p></div>
+              <div class="price">Rs 650</div>
+            </article>
+            <article class="menu-item">
+              <div class="food-emoji" aria-hidden="true">🥕</div>
+              <div><h3>Gajar Ka Halwa</h3><p>Warm carrot halwa finished with nuts.</p></div>
+              <div class="price">Rs 650</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-grid container">
+        <div class="about-badge" aria-hidden="true">
+          <div><strong>غ</strong><span>made at home</span></div>
+        </div>
+        <div>
+          <p class="eyebrow" style="color: var(--saffron)">Our family story</p>
+          <h2>Cooked the way family remembers</h2>
+          <p>At Dastarkhwan Home Kitchen, recipes have travelled through our family from one kitchen to the next. We grew up sharing everyday dishes around a crowded table, with someone always adding an extra plate for a guest.</p>
+          <p>That warm, unhurried feeling is at the heart of everything we cook. From our family to your dawat, every pot is prepared with familiar flavours, fresh ingredients and a generous helping of care.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Place an order</p>
+          <h2>Save a seat at the table</h2>
+          <p>Tell us what you would like and we will get in touch.</p>
+        </div>
+        <div class="contact-grid">
+          <aside class="contact-details">
+            <h3>Visit by delivery</h3>
+            <p><strong>Phone</strong><br><a href="tel:+923001234567">0300 1234567</a></p>
+            <p><strong>WhatsApp</strong><br><a href="https://wa.me/923001234567">Chat on WhatsApp</a></p>
+            <p><strong>Opening hours</strong><br>11:00 am to 8:00 pm daily</p>
+            <p><strong>Delivery area</strong><br>Lahore only</p>
+          </aside>
+
+          <form id="order-form" novalidate>
+            <label for="name">Name
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </label>
+            <label for="phone">Phone number
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="0300 1234567" maxlength="12" required>
+            </label>
+            <p class="error" id="phone-error" role="alert"></p>
+            <label for="details">Order details
+              <textarea id="details" name="details" placeholder="Please share the dishes and quantity you would like." required></textarea>
+            </label>
+            <button class="button" type="submit">Send Order Request</button>
+            <p class="success" id="form-success" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid container">
+      <div>
+        <a class="brand" href="#top">Dastarkhwan Home Kitchen</a>
+        <p>Ghar ka Khana, Made with Love</p>
+      </div>
+      <div>
+        <h3>Call us</h3>
+        <p><a href="tel:+923001234567">0300 1234567</a></p>
+      </div>
+      <div>
+        <h3>Opening hours</h3>
+        <p>11:00 am to 8:00 pm daily</p>
+      </div>
+      <div>
+        <h3>Delivery</h3>
+        <p><a href="https://wa.me/923001234567">WhatsApp us</a></p>
+        <p>Lahore only</p>
+      </div>
+    </div>
+    <div class="copyright container">© 23 Nov 2026 Dastarkhwan Home Kitchen</div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("order-form");
+    const phoneInput = document.getElementById("phone");
+    const phoneError = document.getElementById("phone-error");
+    const formSuccess = document.getElementById("form-success");
+
+    phoneInput.addEventListener("input", () => {
+      const digits = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+      phoneInput.value = digits.length > 4
+        ? `${digits.slice(0, 4)} ${digits.slice(4)}`
+        : digits;
+      phoneError.textContent = "";
+      formSuccess.textContent = "";
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const digits = phoneInput.value.replace(/\D/g, "");
+      if (digits.length !== 11) {
+        phoneError.textContent = "Please enter exactly 11 digits for your phone number.";
+        phoneInput.focus();
+        formSuccess.textContent = "";
+        return;
+      }
+
+      phoneError.textContent = "";
+      formSuccess.textContent = "Shukriya! Your order request is ready.";
+    });
+  </script>
+</body>
+</html>
